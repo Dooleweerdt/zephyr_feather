@@ -47,7 +47,7 @@ config MICROPY_FROZEN_MODULES
 config MICROPY_FROZEN_MANIFEST
 	string "Path to Frozen Modules manifest.py"
 	depends on MICROPY_FROZEN_MODULES
-	default "boards/manifest.py"
+	#default "boards/manifest.py"
 
 config MICROPY_USB_DEVICE_VID
 	hex "USB VID"
