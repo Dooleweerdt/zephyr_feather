@@ -8,3 +8,7 @@ module("my_utils.py")
 # by cloning it and using freeze_tree().
 # Example:
 # freeze_tree("micropython-lib/micropython/bluetooth/aioble")
+
+# Include Micropython BLE example from git submodule:
+module("MicroPythonBLEHID/hid_services.py")
+module("MicroPythonBLEHID/examples/async/joystick_example.py")

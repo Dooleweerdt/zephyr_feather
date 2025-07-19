@@ -1,3 +1,6 @@
 [submodule "micropython"]
 	path = micropython
 	url = https://github.com/Dooleweerdt/micropython.git
+[submodule "modules/MicroPythonBLEHID"]
+	path = modules/MicroPythonBLEHID
+	url = https://github.com/Dooleweerdt/MicroPythonBLEHID.git
