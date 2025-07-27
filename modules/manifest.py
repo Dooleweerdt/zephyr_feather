@@ -13,3 +13,6 @@ require("struct")
 # Include Micropython BLE example from git submodule:
 module("hid_services.py", base_path="MicroPythonBLEHID")
 module("joystick_example.py", base_path="MicroPythonBLEHID/examples/async")
+
+# Include PPM library for handling PPM signals
+module("ppm_decoder.py")

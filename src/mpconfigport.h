@@ -44,9 +44,10 @@
 #define MICROPY_REPL_AUTO_INDENT    (1)
 #define MICROPY_KBD_EXCEPTION       (1)
 #define MICROPY_PY_ASYNC_AWAIT      (1)
+#define MICROPY_PY_ASYNCIO          (1)
 #define MICROPY_PY_BUILTINS_BYTES_HEX (1)
 #define MICROPY_PY_BUILTINS_FILTER  (0)
-#define MICROPY_PY_BUILTINS_MIN_MAX (0)
+#define MICROPY_PY_BUILTINS_MIN_MAX (1)
 #define MICROPY_PY_BUILTINS_PROPERTY (0)
 #define MICROPY_PY_BUILTINS_RANGE_ATTRS (0)
 #define MICROPY_PY_BUILTINS_REVERSED (0)
@@ -104,6 +105,7 @@
 #define MICROPY_READER_VFS          (MICROPY_VFS)
 
 #define MICROPY_PY_JSON             (1)
+#define MICROPY_PY_SELECT           (1)
 
 // fatfs configuration used in ffconf.h
 #define MICROPY_FATFS_ENABLE_LFN       (1)
