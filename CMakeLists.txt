@@ -129,6 +129,7 @@ target_sources(app PRIVATE
     ${MICROPY_PORT_DIR}/src/zephyr_start.c
     ${MICROPY_PORT_DIR}/src/zephyr_getchar.c
     ${MICROPY_PORT_DIR}/src/usbd.c
+    src/ppm_decoder.c
 )
 
 target_link_libraries(app PRIVATE ${MICROPY_TARGET})
