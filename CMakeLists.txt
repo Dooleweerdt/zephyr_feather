@@ -32,6 +32,7 @@ set(MICROPY_DIR         ${MICROPY_PORT_DIR}/../../)
 set(MICROPY_TARGET      micropython)
 
 include(${MICROPY_DIR}/py/py.cmake)
+include(${MICROPY_DIR}/py/usermod.cmake)
 include(${MICROPY_DIR}/extmod/extmod.cmake)
 
 if (CONFIG_MICROPY_FROZEN_MODULES)
@@ -83,6 +84,7 @@ list(TRANSFORM MICROPY_SOURCE_LIB PREPEND ${MICROPY_DIR}/lib/)
 set(MICROPY_SOURCE_QSTR
     ${MICROPY_SOURCE_PY}
     ${MICROPY_SOURCE_EXTMOD}
+    ${MICROPY_SOURCE_USERMOD}
     ${MICROPY_SOURCE_SHARED}
     ${MICROPY_SOURCE_LIB}
     ${MICROPY_SOURCE_PORT}
@@ -99,6 +101,7 @@ zephyr_library_named(${MICROPY_TARGET})
 
 zephyr_library_include_directories(
     ${MICROPY_INC_CORE}
+    ${MICROPY_INC_USERMOD}
     ${MICROPY_PORT_DIR}
     ${CMAKE_CURRENT_BINARY_DIR}
 )
