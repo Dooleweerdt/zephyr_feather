@@ -17,6 +17,8 @@ K_THREAD_DEFINE(ppm_decode_tid, PPM_DECODE_STACK_SIZE,
 
 void ppm_decode_setup_task(void *, void *, void *)
 {
+    k_msleep(500); // Wait for micropython to print boot string
+
     printk("ppm_decode - Setup running...\n");
     // Setup Timer 2 as a counter
 

@@ -14,7 +14,7 @@ static const nrfx_timer_t timer_t_inst = NRFX_TIMER_INSTANCE(TIMER_C_INST_IDX);
 
 
 static mp_obj_t nrf_timer_get_time(void) {
-    bool run_once = true;
+    static bool run_once = true;
 
     if (true == run_once){
         nrfx_timer_config_t timer_config = NRFX_TIMER_DEFAULT_CONFIG(1000000);
@@ -22,9 +22,21 @@ static mp_obj_t nrf_timer_get_time(void) {
         bool status = nrfx_timer_init(&timer_t_inst, &timer_config, NULL);
         printk("nrf_timer_get_time - Timer initialized with status: %d\n", status);
         NRFX_ASSERT(status == NRFX_SUCCESS);
+
+        nrfx_timer_enable(&timer_t_inst);
+
+        // TBD: Maybe the CC channels needs to be set too?
+        /* Setting the timer (in counter mode) channel NRF_TIMER_CC_CHANNEL0 in the extended compare
+        * mode to stop the timer and trigger an interrupt if internal counter register is equal
+        * to COUNTER_MAX_VAL.
+        */
+        // nrfx_timer_extended_compare(&timer_c_inst, NRF_TIMER_CC_CHANNEL0, COUNTER_MAX_VAL,
+        //                             NRF_TIMER_SHORT_COMPARE0_STOP_MASK, true);
     }
-    printk("nrf_timer_get_time - Returning 100...\n");
-    return mp_obj_new_int_from_uint(100);
+
+    uint32_t timer_value = nrfx_timer_capture(&timer_t_inst, NRF_TIMER_CC_CHANNEL0);
+    printk("nrf_timer_get_time - Timer value: %lu\n", timer_value);
+    return mp_obj_new_int_from_uint(timer_value);
 }
 static MP_DEFINE_CONST_FUN_OBJ_0(nrf_timer_get_time_obj, nrf_timer_get_time);
 
