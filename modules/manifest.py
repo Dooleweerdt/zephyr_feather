@@ -16,3 +16,6 @@ module("joystick_example.py", base_path="MicroPythonBLEHID/examples/async")
 
 # Include PPM library for handling PPM signals
 module("ppm_decoder.py")
+
+# High-level script - to couple stuff together
+module("ppm_controller.py")

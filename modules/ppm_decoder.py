@@ -1,5 +1,6 @@
 from machine import Pin
-import time
+#import time
+import nrf_timer
 
 # Futaba PPM decoder
 # http://diydrones.com/profiles/blogs/705844:BlogPost:38393
@@ -11,7 +12,7 @@ class Decoder():
         self.channels = [0] * 10 # up to 10 channels
         #self.timer = pyb.Timer(2, prescaler=83, period=0x3fffffff)
         #self.timer = pyb.Timer(2, prescaler=83, period=0x3fffffff) - Seems to be an 1MHz timer (84MHz/83) - Full period
-        self.timerStart = 0
+        self.timerStart = nrf_timer.get_time()
         #self.timer.counter(0)
         # clear any previously set interrupt
         #pyb.ExtInt(pin, pyb.ExtInt.IRQ_RISING, pyb.Pin.PULL_NONE, None)
@@ -26,13 +27,15 @@ class Decoder():
         #     self.channels[self.current_channel] = ticks
         #     self.current_channel += 1
         # self.timer.counter(0)
-        ticks = time.ticks_diff(time.ticks_us(), self.timerStart)
+        # ticks = time.ticks_diff(time.ticks_us(), self.timerStart)
+        ticks = nrf_timer.get_time() - self.timerStart  # Get the timer value and subtract the elapsed time
+        self.timerStart = nrf_timer.get_time()
+
         if ticks > 5000:
             self.current_channel = 0
         elif self.current_channel > -1:
             self.channels[self.current_channel] = ticks
             self.current_channel += 1
-        self.timerStart = time.ticks_us()
 
     def get_channel_value(self, channel: int) -> int:
         return self.channels[channel]

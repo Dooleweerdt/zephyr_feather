@@ -17,6 +17,7 @@ static mp_obj_t nrf_timer_get_time(void) {
     static bool run_once = true;
 
     if (true == run_once){
+        run_once = false;
         nrfx_timer_config_t timer_config = NRFX_TIMER_DEFAULT_CONFIG(1000000);
     	timer_config.bit_width = NRF_TIMER_BIT_WIDTH_32;
         bool status = nrfx_timer_init(&timer_t_inst, &timer_config, NULL);
@@ -35,7 +36,7 @@ static mp_obj_t nrf_timer_get_time(void) {
     }
 
     uint32_t timer_value = nrfx_timer_capture(&timer_t_inst, NRF_TIMER_CC_CHANNEL0);
-    printk("nrf_timer_get_time - Timer value: %lu\n", timer_value);
+    //printk("nrf_timer_get_time - Timer value: %u\n", timer_value);
     return mp_obj_new_int_from_uint(timer_value);
 }
 static MP_DEFINE_CONST_FUN_OBJ_0(nrf_timer_get_time_obj, nrf_timer_get_time);
